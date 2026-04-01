@@ -1,12 +1,209 @@
-body { font-family: sans-serif; width: 320px; margin: 0; background-color: #0a1428; }
-.flex { display: flex; }
-.justify-between { justify-content: space-between; }
-.items-center { align-items: center; }
-.mb-6 { margin-bottom: 1.5rem; }
-.text-emerald-400 { color: #34d399; }
-.bg-white\/5 { background-color: rgba(255, 255, 255, 0.05); }
-.border { border: 1px solid rgba(255, 255, 255, 0.1); }
-.rounded-xl { border-radius: 0.75rem; }
-.text-2xl { font-size: 1.5rem; }
-.font-bold { font-weight: 700; }
-/* Add any other Tailwind classes you used here or download the Tailwind CLI output */
+:root {
+    --bg-deep: #060a14;
+    --bg-card: rgba(255, 255, 255, 0.03);
+    --bg-glowing: radial-gradient(circle at center, #0a1428 0%, #050a14 100%);
+    --accent: #10b981;
+    --accent-dark: #047857;
+    --gold: #fbbf24;
+    --text-primary: #ffffff;
+    --text-muted: rgba(255, 255, 255, 0.5);
+    --border-card: rgba(255, 255, 255, 0.08);
+}
+
+body {
+    width: 320px;
+    background: var(--bg-glowing);
+    color: var(--text-primary);
+    font-family: 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+    margin: 0;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.popup-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.brand {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--accent);
+    text-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+}
+
+.brand span { color: white; }
+
+.streak {
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: rgba(251, 191, 36, 0.08);
+    color: var(--gold);
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(251, 191, 36, 0.2);
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.1);
+}
+
+/* Enhanced Progress Ring with Gold Glowdef */
+.stats-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+}
+
+.progress-ring__background {
+    fill: transparent;
+    stroke: rgba(255, 255, 255, 0.04);
+    stroke-width: 9;
+}
+
+.progress-ring__fill {
+    fill: transparent;
+    stroke-width: 9;
+    stroke-linecap: round;
+    /* Circumference is 2 * PI * r = 2 * PI * 72 ~ 452.39 */
+    stroke-dasharray: 452.39;
+    stroke-dashoffset: 452.39;
+    transition: stroke-dashoffset 0.6s cubic-bezier(0.1, 0, 0, 1);
+    filter: drop-shadow(0 0 8px var(--accent)) drop-shadow(0 0 2px var(--gold));
+}
+
+.time-overlay {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+#time-display {
+    display: block;
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.time-overlay small {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+/* Enhanced Controls with Glass and Accent Buttons */
+.controls-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.control-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    padding: 14px 20px;
+    border-radius: 18px;
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.counter-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.counter-btn {
+    background: rgba(16, 185, 129, 0.06);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: var(--accent);
+    width: 30px; height: 30px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 800;
+    transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.counter-btn:hover {
+    background: var(--accent);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+}
+
+.limit-value {
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Fira Code', 'Monaco', monospace;
+    width: 25px;
+    text-align: center;
+}
+
+.toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5px;
+}
+
+.toggle-row .label { font-size: 0.85rem; color: var(--text-muted); font-weight: 500;}
+
+/* Premium Modern Toggle Slider */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 36px; height: 22px;
+}
+
+.switch input { opacity: 0; width: 0; height: 0; }
+
+.slider {
+    position: absolute; cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #334155;
+    transition: .4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute; content: "";
+    height: 16px; width: 16px;
+    left: 3px; bottom: 3px;
+    background-color: #cbd5e1;
+    transition: .4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+input:checked + .slider { background-color: var(--accent); }
+input:checked + .slider:before {
+    transform: translateX(14px);
+    background-color: white;
+}
+input:checked + .slider {
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
+}
