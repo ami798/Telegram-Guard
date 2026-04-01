@@ -7,7 +7,7 @@
   "host_permissions": ["https://web.telegram.org/*"],
   "action": {
     "default_popup": "popup/popup.html",
-    "default_icon": "icons/icon128.png"
+    "default_icon": "icons/icon128.jpg"
   },
   "background": {
     "service_worker": "background.js"
